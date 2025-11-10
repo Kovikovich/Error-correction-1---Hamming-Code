@@ -1,0 +1,27 @@
+from collections import Counter
+
+def encode(text: str) -> str:
+    result = []
+    for c in text:
+       
+        bits = f"{ord(c):08b}"
+    
+        for b in bits:
+            result.append(b*3)
+    return ''.join(result)
+
+def decode(encoded: str) -> str:
+    result = []
+  
+    for i in range(0, len(encoded), 24):
+        chunk = encoded[i:i+24]
+        byte_bits = []
+    
+        for j in range(0, 24, 3):
+            triple = chunk[j:j+3]
+           
+            corrected = Counter(triple).most_common(1)[0][0]
+            byte_bits.append(corrected)
+        
+        result.append(chr(int(''.join(byte_bits), 2)))
+    return ''.join(result)
